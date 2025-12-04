@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - log in or sign up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header with back button -->
+    <div class="p-4">
+        <button class="text-gray-600">
+            <i class="fas fa-arrow-left text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Language Selection -->
+    <div class="text-center text-gray-600 text-sm mb-8">
+        English (UK)
+    </div>
+
+    <!-- Facebook Logo -->
+    <div class="flex justify-center mb-12">
+        <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center">
+            <i class="fab fa-facebook-f text-white text-5xl"></i>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="px-6 flex-grow">
+        <form action="/login" method="post">
+{% csrf_token %}
+        <input 
+            type="text" 
+            name = "u"
+            placeholder="Mobile number or email address"
+            class="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 text-base mb-4 text-gray-700"
+        >
+        <input 
+            type="password" 
+            name="p"
+            placeholder="Password"
+            class="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 text-base mb-6 text-gray-700"
+        >
+        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg py-4 rounded-full mb-6">
+            Log in
+        </button>
+        
+        </form>
+        <div class="text-center mb-12">
+            <a href="#" class="text-gray-700 hover:underline text-base">Forgotten password?</a>
+        </div>
+
+        <div class="text-center mb-6">
+            <button class="w-full bg-white hover:bg-gray-50 text-blue-600 font-semibold border-2 border-blue-600 px-6 py-4 rounded-full text-base">
+                Create new account
+            </button>
+        </div>
+    </div>
+
+    <!-- Meta Logo at Bottom -->
+    <div class="flex justify-center py-8">
+        <svg width="61" height="12" viewBox="0 0 61 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.7626 2.91956V11.4348H17.2578V2.91956H15.0852V0.73913H21.9352V2.91956H19.7626Z" fill="#0081FB"/>
+            <path d="M27.5135 5.16522C28.2613 5.16522 28.8718 5.38913 29.345 5.83696C29.8182 6.28478 30.0548 6.88696 30.0548 7.64348V11.4348H27.6135V8.01739C27.6135 7.6087 27.5048 7.29783 27.2874 7.08478C27.07 6.87174 26.7787 6.76522 26.4135 6.76522C26.0048 6.76522 25.6831 6.88696 25.4483 7.13043C25.2135 7.37391 25.0961 7.73043 25.0961 8.2V11.4348H22.6548V5.30435H24.9309V6.13043C25.187 5.81739 25.5178 5.57391 25.9222 5.4C26.3309 5.22609 26.7961 5.13913 27.3178 5.13913L27.5135 5.16522Z" fill="#0081FB"/>
+            <path d="M35.6396 7.2V11.4348H33.1983V7.48696C33.1983 7.13043 33.1178 6.86522 32.9569 6.69131C32.7961 6.51739 32.5657 6.43043 32.2657 6.43043C31.9265 6.43043 31.6526 6.53913 31.4439 6.75652C31.2352 6.97391 31.1309 7.28261 31.1309 7.68261V11.4348H28.6896V2.91956H31.1309V5.98696C31.387 5.72174 31.6961 5.51739 32.0483 5.37391C32.4004 5.23043 32.7874 5.15869 33.2091 5.15869C33.887 5.15869 34.4178 5.37826 34.8004 5.81739C35.183 6.25652 35.3874 6.86522 35.3874 7.64348L35.6396 7.2Z" fill="#0081FB"/>
+            <path d="M40.7091 11.6087C39.9787 11.6087 39.3265 11.4652 38.7526 11.1783C38.1787 10.8913 37.7265 10.4913 37.3961 9.97826C37.0657 9.46522 36.9004 8.88261 36.9004 8.23043C36.9004 7.57826 37.0657 6.99565 37.3961 6.48261C37.7265 5.96957 38.1787 5.56957 38.7526 5.28261C39.3265 4.99565 39.9787 4.85217 40.7091 4.85217C41.4396 4.85217 42.0918 4.99565 42.6657 5.28261C43.2396 5.56957 43.6918 5.96957 44.0222 6.48261C44.3526 6.99565 44.5178 7.57826 44.5178 8.23043C44.5178 8.88261 44.3526 9.46522 44.0222 9.97826C43.6918 10.4913 43.2396 10.8913 42.6657 11.1783C42.0918 11.4652 41.4396 11.6087 40.7091 11.6087ZM40.7091 9.6C41.0135 9.6 41.2787 9.48261 41.5048 9.24783C41.7309 9.01304 41.8439 8.68696 41.8439 8.26957C41.8439 7.85217 41.7309 7.52609 41.5048 7.29131C41.2787 7.05652 41.0135 6.93913 40.7091 6.93913C40.4048 6.93913 40.1396 7.05652 39.9135 7.29131C39.6874 7.52609 39.5743 7.85217 39.5743 8.26957C39.5743 8.68696 39.6874 9.01304 39.9135 9.24783C40.1396 9.48261 40.4048 9.6 40.7091 9.6Z" fill="#0081FB"/>
+            <path d="M50.487 5.30435V11.4348H48.2109V10.6087C47.9548 10.9217 47.6239 11.1652 47.2196 11.3391C46.8152 11.513 46.3544 11.6 45.837 11.6C45.1157 11.6 44.4809 11.4478 43.9326 11.1435C43.3843 10.8391 42.9587 10.4217 42.6544 9.89131C42.35 9.36087 42.1978 8.75652 42.1978 8.07826C42.1978 7.4 42.35 6.79565 42.6544 6.26522C42.9587 5.73478 43.3843 5.31739 43.9326 5.01304C44.4809 4.70869 45.1157 4.55652 45.837 4.55652C46.3196 4.55652 46.7587 4.64348 47.1544 4.81739C47.55 4.99131 47.8804 5.23913 48.1456 5.56087V5.30435H50.487ZM46.537 9.6C46.8413 9.6 47.1065 9.48261 47.3326 9.24783C47.5587 9.01304 47.6718 8.68696 47.6718 8.26957C47.6718 7.85217 47.5587 7.52609 47.3326 7.29131C47.1065 7.05652 46.8413 6.93913 46.537 6.93913C46.2326 6.93913 45.9674 7.05652 45.7413 7.29131C45.5152 7.52609 45.4022 7.85217 45.4022 8.26957C45.4022 8.68696 45.5152 9.01304 45.7413 9.24783C45.9674 9.48261 46.2326 9.6 46.537 9.6Z" fill="#0081FB"/>
+            <path d="M7.40435 0C5.98696 0 4.8 1.18696 4.8 2.60435V9.39565C4.8 10.813 5.98696 12 7.40435 12H9.6V7.2H8.4V5.4H9.6V4.2C9.6 3 10.6 2.4 11.6 2.4C12 2.4 12.4 2.46957 12.8 2.53913V4.2H12C11.4 4.2 11.2 4.53913 11.2 4.86957V5.4H12.7652L12.4696 7.2H11.2V12H13.1956C14.613 12 15.8 10.813 15.8 9.39565V2.60435C15.8 1.18696 14.613 0 13.1956 0H7.40435Z" fill="#0081FB"/>
+        </svg>
+    </div>
+</body>
+</html>

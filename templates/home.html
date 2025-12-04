@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fab fa-facebook text-blue-600 text-5xl"></i>
+                <input type="text" placeholder="Search Facebook" class="hidden md:block bg-gray-100 rounded-full px-4 py-2 w-64 outline-none">
+            </div><a href="/login">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-semibold">
+                Log In</a>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-2xl mx-auto w-full px-4 py-6">
+        <!-- Post Card -->
+        <div class="bg-white rounded-lg shadow">
+            <!-- Post Header -->
+            <div class="p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gray-300 rounded-full">
+                        <img class="w-10 h-10 rounded-full" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800" alt="">
+                    </div>
+                    <div>
+                    <a href="/login">    <h3 class="font-semibold text-gray-900">অর্নব দূর্যোধন </h3>
+                      </a>  <p class="text-xs text-gray-500">2 hours ago · <i class="fas fa-globe-americas"></i></p>
+                    </div>
+                </div>
+                <button class="text-gray-500 hover:bg-gray-100 p-2 rounded-full">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+
+            <!-- Post Text -->
+            <div class="px-4 pb-3">
+                <p class="text-gray-900">New Leaks✨</p>
+            </div>
+
+            <!-- Photo Grid -->
+<a href="/login">
+            <div id="photoGrid" class="relative">
+                <div class="grid grid-cols-2 gap-1">
+                    <div class="relative col-span-2 aspect-video bg-gray-200">
+                        <img src="{{i.f.url}}" alt="Photo 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="relative aspect-square bg-gray-200">
+                        <img src="{{i.s.url}}" alt="Photo 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="relative aspect-square bg-gray-200">
+                        <img src="{{i.t.url}}" alt="Photo 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="relative aspect-square bg-gray-200">
+                        <img src="{{i.l.url}}" alt="Photo 4" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+               </a>
+               
+               <a href="/login">
+                <button id="" class="absolute top-3 right-3 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-semibold shadow-lg flex items-center gap-2">
+                    <i class="fas fa-trash"></i>
+                    Delete All Photos
+                </button></a>
+            </div>
+
+            <!-- Post Stats -->
+            <div class="px-4 py-3 flex items-center justify-between text-sm text-gray-500 border-t">
+                <div class="flex items-center gap-2">
+                    <div class="flex -space-x-1">
+                        <span class="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center text-xs">
+                            <i class="fas fa-thumbs-up text-white text-xs"></i>
+                        </span>
+                        <span class="w-5 h-5 bg-red-600 rounded-full flex items-center justify-center text-xs">
+                            <i class="fas fa-heart text-white text-xs"></i>
+                        </span>
+                    </div>
+                    <span>4</span>
+                </div>
+                <div class="flex gap-3">
+                    <span>2 comments</span>
+                    <span>1 shares</span>
+                </div>
+            </div>
+
+            <!-- Post Actions -->
+            <div class="px-4 py-2 border-t grid grid-cols-3 gap-2">
+                <button class="flex items-center justify-center gap-2 py-2 hover:bg-gray-100 rounded text-gray-600 font-semibold">
+                    <i class="far fa-thumbs-up text-xl"></i>
+                    <span>Like</span>
+                </button>
+                <button class="flex items-center justify-center gap-2 py-2 hover:bg-gray-100 rounded text-gray-600 font-semibold">
+                    <i class="far fa-comment text-xl"></i>
+                    <span>Comment</span>
+                </button>
+                <button class="flex items-center justify-center gap-2 py-2 hover:bg-gray-100 rounded text-gray-600 font-semibold">
+                    <i class="far fa-share-square text-xl"></i>
+                    <span>Share</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-auto">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="flex flex-wrap gap-3 text-xs text-gray-600 mb-3">
+                <a href="#" class="hover:underline">English (US)</a>
+                <a href="#" class="hover:underline">Español</a>
+                <a href="#" class="hover:underline">Français (France)</a>
+                <a href="#" class="hover:underline">中文(简体)</a>
+                <a href="#" class="hover:underline">العربية</a>
+                <a href="#" class="hover:underline">Português (Brasil)</a>
+                <a href="#" class="hover:underline">한국어</a>
+                <a href="#" class="hover:underline">Italiano</a>
+                <a href="#" class="hover:underline">Deutsch</a>
+                <a href="#" class="hover:underline">हिन्दी</a>
+                <button class="bg-gray-200 px-2 py-0.5 rounded">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <hr class="my-3">
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-600">
+                <a href="#" class="hover:underline">Sign Up</a>
+                <a href="#" class="hover:underline">Log In</a>
+                <a href="#" class="hover:underline">Messenger</a>
+                <a href="#" class="hover:underline">Facebook Lite</a>
+                <a href="#" class="hover:underline">Video</a>
+                <a href="#" class="hover:underline">Places</a>
+                <a href="#" class="hover:underline">Games</a>
+                <a href="#" class="hover:underline">Marketplace</a>
+                <a href="#" class="hover:underline">Meta Pay</a>
+                <a href="#" class="hover:underline">Meta Store</a>
+                <a href="#" class="hover:underline">Meta Quest</a>
+                <a href="#" class="hover:underline">Instagram</a>
+                <a href="#" class="hover:underline">Threads</a>
+                <a href="#" class="hover:underline">Fundraisers</a>
+                <a href="#" class="hover:underline">Services</a>
+                <a href="#" class="hover:underline">Voting Information Center</a>
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <a href="#" class="hover:underline">Privacy Center</a>
+                <a href="#" class="hover:underline">Groups</a>
+                <a href="#" class="hover:underline">About</a>
+                <a href="#" class="hover:underline">Create ad</a>
+                <a href="#" class="hover:underline">Create Page</a>
+                <a href="#" class="hover:underline">Developers</a>
+                <a href="#" class="hover:underline">Careers</a>
+                <a href="#" class="hover:underline">Cookies</a>
+                <a href="#" class="hover:underline">AdChoices</a>
+                <a href="#" class="hover:underline">Terms</a>
+                <a href="#" class="hover:underline">Help</a>
+            </div>
+            <div class="mt-4 text-xs text-gray-500">
+                Meta © 2025
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('deleteBtn').addEventListener('click', function() {
+            const photoGrid = document.getElementById('photoGrid');
+            if (confirm('Are you sure you want to delete all photos?')) {
+                photoGrid.innerHTML = '<div class="p-8 text-center text-gray-500"><i class="fas fa-images text-4xl mb-2"></i><p>All photos have been deleted</p></div>';
+            }
+        });
+    </script>
+</body>
+</html>
